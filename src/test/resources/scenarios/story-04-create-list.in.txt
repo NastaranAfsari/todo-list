@@ -1,0 +1,35 @@
+# Register and log in
+1
+sara
+secret123
+2
+sara
+secret123
+# Blank name
+1
+   
+# Name with 41 characters
+1
+ننننننننننننننننننننننننننننننننننننننننن
+# Name with 40 characters
+1
+نننننننننننننننننننننننننننننننننننننننن
+# Spaces around the name are removed
+1
+  درس  
+# Duplicate name for the same user
+1
+درس
+2
+10
+# Another user may choose the same name
+1
+reza
+secret456
+2
+reza
+secret456
+1
+درس
+2
+0

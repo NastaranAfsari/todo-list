@@ -1,0 +1,44 @@
+# Register and log in
+1
+sara
+secret123
+2
+sara
+secret123
+1
+درس
+4
+1
+تمرین
+2
+
+4
+1
+مطالعه
+1
+
+# The user cancels
+8
+1
+2
+5
+1
+# The user confirms; the task is pending
+8
+1
+1
+5
+1
+# A completed task can be deleted
+7
+2
+1
+8
+2
+1
+5
+1
+# Unknown task
+8
+99
+0

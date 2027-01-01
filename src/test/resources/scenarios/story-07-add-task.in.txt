@@ -1,0 +1,68 @@
+# Register and log in
+1
+sara
+secret123
+2
+sara
+secret123
+1
+درس
+# Blank title
+4
+1
+   
+2
+
+# Title with 81 characters
+4
+1
+ننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننن
+2
+
+# Invalid priority
+4
+1
+تمرین
+4
+# Date that does not exist
+4
+1
+تمرین
+2
+2027-02-30
+# Date before today
+4
+1
+تمرین
+2
+2026-12-31
+# Unknown list
+4
+99
+تمرین
+2
+
+# No rejected task was stored
+5
+1
+# Title with 80 characters, due today
+4
+1
+نننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننننن
+3
+2027-01-01
+# Without a due date; spaces around the title are removed
+4
+1
+  تمرین  
+1
+
+# Duplicate title is allowed
+4
+1
+تمرین
+2
+2027-01-15
+5
+1
+0

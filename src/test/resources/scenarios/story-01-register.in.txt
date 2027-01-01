@@ -1,0 +1,25 @@
+# Username made of spaces only
+1
+   
+secret123
+# Empty password
+1
+sara
+
+# Password with seven characters
+1
+sara
+abc1234
+# Valid account; spaces around the username are removed
+1
+  sara  
+secret123
+# The same username cannot be registered again
+1
+sara
+another123
+# The new account can log in
+2
+sara
+secret123
+0

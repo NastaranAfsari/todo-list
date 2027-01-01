@@ -1,0 +1,42 @@
+# Register and log in
+1
+sara
+secret123
+2
+sara
+secret123
+1
+درس
+4
+1
+تمرین
+2
+
+2
+# The current status is rejected
+7
+1
+2
+# Mark as done; the pending count is updated
+7
+1
+1
+2
+7
+1
+1
+# Return to pending
+7
+1
+2
+2
+5
+1
+# Invalid status and unknown task
+7
+1
+5
+7
+99
+1
+0
