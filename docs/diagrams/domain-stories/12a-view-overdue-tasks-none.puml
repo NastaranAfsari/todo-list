@@ -1,0 +1,25 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**نبودن کار عقب‌افتاده**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, clock, "کارهای عقب‌افتاده")
+$object(object2, chat, "نبودن کار عقب‌افتاده")
+
+user --> object1 : $number(1) جویا می‌شود
+object1 --> system : از
+object2 <-- system : $number(2) اعلام می‌کند
+user <-- object2 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+کاربر هیچ کار عقب‌افتاده‌ای ندارد.
+----
+**توضیح‌ها:**
+—
+]
+system -[hidden]-> notes
+@enduml
