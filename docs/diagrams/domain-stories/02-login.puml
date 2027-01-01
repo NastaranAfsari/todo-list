@@ -1,0 +1,27 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**ورود**</size>
+
+$actor(guest, "مهمان")
+$software(system, "سامانهٔ کارها")
+$object(object1, key, "نام کاربری")
+$object(object2, lock-locked, "رمز عبور")
+$object(object3, list, "فهرست‌های شخصی")
+
+guest --> object1 : $number(1) وارد می‌کند
+object1 --> object2 : و
+object2 --> system : در
+object3 <-- system : $number(2) باز می‌کند
+guest <-- object3 : به روی
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+مهمان حساب کاربری دارد.
+----
+**توضیح‌ها:**
+(۲) مهمان از این پس
+در نقش کاربر است.
+]
+system -[hidden]-> notes
+@enduml
