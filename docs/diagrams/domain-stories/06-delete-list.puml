@@ -1,0 +1,26 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**حذف فهرست خالی**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, list, "فهرست خالی")
+$object(object2, trash, "فهرست خالی")
+$object(object3, folder, "فهرست‌های کاربر")
+
+user --> object1 : $number(1) انتخاب می‌کند
+object1 --> system : در
+system --> object2 : $number(2) حذف می‌کند
+object2 --> object3 : از
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+فهرست هیچ کاری ندارد.
+----
+**توضیح‌ها:**
+—
+]
+object3 -[hidden]-> notes
+@enduml

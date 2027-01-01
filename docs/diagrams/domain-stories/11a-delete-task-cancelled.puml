@@ -1,0 +1,31 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**انصراف از حذف کار**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, task, "کار")
+$object(object2, question-mark, "تأیید حذف")
+$object(object3, thumb-down, "انصراف")
+$object(object4, task, "کار")
+$object(object5, list, "فهرست")
+
+user --> object1 : $number(1) انتخاب می‌کند
+object1 --> system : در
+object2 <-- system : $number(2) می‌خواهد
+user <-- object2 : از
+user --> object3 : $number(3) اعلام می‌کند
+object3 --> system : به
+system --> object4 : $number(4) نگه می‌دارد
+object4 --> object5 : در
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+----
+**توضیح‌ها:**
+(۴) کار بدون تغییر می‌ماند.
+]
+object5 -[hidden]-> notes
+@enduml

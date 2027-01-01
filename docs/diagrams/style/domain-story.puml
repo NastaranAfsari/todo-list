@@ -1,0 +1,40 @@
+' Notation of the domain stories.
+' Actor: large icon with the name of the role. Work object: small icon with a label.
+' Activity: numbered arrow that leaves the acting actor. Arrows without a number
+' continue the same sentence with a preposition.
+' Canvas: name of the story at the top left, assumptions and comments on the right.
+left to right direction
+hide stereotype
+skinparam defaultFontName Vazirmatn
+skinparam defaultFontSize 15
+skinparam defaultTextAlignment center
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam ArrowColor #333333
+skinparam ArrowFontSize 14
+skinparam backgroundColor white
+skinparam rectangle {
+  BackgroundColor transparent
+  BorderColor transparent
+  BackgroundColor<<canvas>> white
+  BorderColor<<canvas>> #555555
+  FontSize<<canvas>> 13
+}
+
+!unquoted procedure $actor($id, $name)
+rectangle "<size:46><&person></size>\n**$name**" as $id
+!endprocedure
+
+!unquoted procedure $software($id, $name)
+rectangle "<size:46><&laptop></size>\n**$name**" as $id
+!endprocedure
+
+!unquoted procedure $object($id, $icon, $name)
+rectangle "<size:32><&$icon></size>\n$name" as $id
+!endprocedure
+
+' Circled sequence number. The generic font contains these symbols on every system.
+!function $number($n)
+!return "<font:SansSerif><size:18>" + %chr(9311 + $n) + "</size></font>"
+!endfunction

@@ -1,0 +1,28 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**درخواست پس از خروج**</size>
+
+$actor(guest, "مهمان")
+$software(system, "سامانهٔ کارها")
+$object(object1, list, "فهرست‌های شخصی")
+$object(object2, key, "نام کاربری")
+$object(object3, lock-locked, "رمز عبور")
+
+guest --> object1 : $number(1) جویا می‌شود
+object1 --> system : از
+object2 <-- system : $number(2) می‌خواهد
+object3 <-- object2 : و
+guest <-- object3 : از
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+فرد پیش‌تر از حساب
+خارج شده است.
+----
+**توضیح‌ها:**
+(۲) این قاعده برای همهٔ عملیات
+داستان‌های ۴ تا ۱۲ برقرار است.
+]
+system -[hidden]-> notes
+@enduml

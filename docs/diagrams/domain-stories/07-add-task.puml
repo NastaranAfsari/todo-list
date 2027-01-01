@@ -1,0 +1,28 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**افزودن کار**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, pencil, "مشخصات کار")
+$object(object2, list, "فهرست")
+$object(object3, task, "کار انجام‌نشده")
+$object(object4, list, "فهرست")
+
+user --> object1 : $number(1) می‌نویسد
+object1 --> object2 : برای
+object2 --> system : در
+system --> object3 : $number(2) می‌افزاید
+object3 --> object4 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+----
+**توضیح‌ها:**
+(۱) مشخصات شامل عنوان، اولویت
+و مهلت است. مهلت اختیاری است.
+]
+object4 -[hidden]-> notes
+@enduml

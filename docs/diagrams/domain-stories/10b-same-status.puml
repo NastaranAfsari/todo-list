@@ -1,0 +1,27 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**ثبت وضعیت فعلی کار**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, flag, "وضعیت فعلی")
+$object(object2, task, "کار")
+$object(object3, chat, "تکراری بودن وضعیت")
+
+user --> object1 : $number(1) ثبت می‌کند
+object1 --> object2 : برای
+object2 --> system : در
+object3 <-- system : $number(2) اعلام می‌کند
+user <-- object3 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+کار از قبل در همان وضعیت است.
+----
+**توضیح‌ها:**
+(۲) کار بدون تغییر می‌ماند.
+]
+system -[hidden]-> notes
+@enduml
