@@ -1,0 +1,118 @@
+@startuml
+!include ../style/uml.puml
+skinparam packageStyle folder
+skinparam nodesep 45
+skinparam ranksep 55
+
+package model {
+  class User <<entity>> {
+    - id : long {readOnly}
+    - username : Username {readOnly}
+    - passwordHash : String {readOnly}
+    + User(id : long, username : Username, passwordHash : String)
+    + getId() : long
+    + getUsername() : Username
+    + getPasswordHash() : String
+  }
+  class TaskList <<entity>> {
+    - id : long {readOnly}
+    - ownerId : long {readOnly}
+    - name : ListName {readOnly}
+    + TaskList(id : long, ownerId : long, name : ListName)
+    + isOwnedBy(userId : long) : boolean
+    + getId() : long
+    + getOwnerId() : long
+    + getName() : ListName
+  }
+  class Task <<entity>> {
+    - id : long {readOnly}
+    - listId : long {readOnly}
+    - title : TaskTitle
+    - priority : Priority
+    - dueDate : LocalDate [0..1]
+    - status : TaskStatus
+    + Task(id : long, listId : long, title : TaskTitle,\n       priority : Priority, dueDate : LocalDate, today : LocalDate)
+    + edit(newTitle : TaskTitle, newPriority : Priority,\n       newDueDate : LocalDate, today : LocalDate) : void
+    + changeStatus(newStatus : TaskStatus) : void
+    + isPending() : boolean
+    + isOverdue(today : LocalDate) : boolean
+    + getId() : long
+    + getListId() : long
+    + getTitle() : TaskTitle
+    + getPriority() : Priority
+    + getDueDate() : Optional<LocalDate>
+    + getStatus() : TaskStatus
+  }
+  class Username <<value object>> {
+    - value : String {readOnly}
+    + value() : String
+  }
+  class ListName <<value object>> {
+    + {static} MAX_LENGTH : int = 40 {readOnly}
+    - value : String {readOnly}
+    + value() : String
+  }
+  class TaskTitle <<value object>> {
+    + {static} MAX_LENGTH : int = 80 {readOnly}
+    - value : String {readOnly}
+    + value() : String
+  }
+  enum Priority <<enumeration>> {
+    LOW
+    MEDIUM
+    HIGH
+  }
+  enum TaskStatus <<enumeration>> {
+    PENDING
+    DONE
+  }
+}
+
+package service {
+  class ListSummary <<record>> {
+    - id : long
+    - name : String
+    - pendingCount : long
+  }
+  class OverdueTask <<record>> {
+    - task : Task
+    - listName : String
+  }
+}
+
+package exception {
+  class DomainException {
+    + DomainException(message : String)
+  }
+  class NotFoundException {
+    + NotFoundException()
+  }
+  class DataAccessException {
+    + DataAccessException(message : String, cause : Throwable)
+  }
+}
+package cli {
+  class InvalidInputException {
+    ~ InvalidInputException(message : String)
+  }
+  class EndOfInputException
+}
+class RuntimeException
+
+User "1" -- "0..*" TaskList : owns
+TaskList "1" -- "0..*" Task : contains
+User "1" *-- "1" Username
+TaskList "1" *-- "1" ListName
+Task "1" *-- "1" TaskTitle
+Task "0..*" --> "1" Priority
+Task "0..*" --> "1" TaskStatus
+OverdueTask "0..*" --> "1" Task
+OverdueTask -[hidden]- ListSummary
+
+RuntimeException <|-- DomainException
+RuntimeException <|-- DataAccessException
+DomainException <|-- NotFoundException
+RuntimeException <|-- InvalidInputException
+RuntimeException <|-- EndOfInputException
+model ..> DomainException : throws
+@enduml

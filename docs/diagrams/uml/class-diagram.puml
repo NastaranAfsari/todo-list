@@ -1,0 +1,185 @@
+@startuml
+!include ../style/uml.puml
+skinparam packageStyle folder
+skinparam nodesep 35
+skinparam ranksep 45
+
+package app {
+  class Main {
+    - {static} DEMO_OPTION : String
+    + {static} main(args : String[]) : void
+    ~ {static} run(args : List<String>, in : InputStream,\n       out : PrintStream, systemClock : Clock) : void
+  }
+  class DemoData {
+    ~ {static} USERNAME : String
+    ~ {static} PASSWORD : String
+    ~ load() : void
+  }
+  class AdjustableClock {
+    - base : Clock
+    - offset : Duration
+    ~ setOffset(offset : Duration) : void
+    + instant() : Instant
+    + getZone() : ZoneId
+    + withZone(zone : ZoneId) : Clock
+  }
+}
+
+package cli {
+  class MainCli {
+    - running : boolean
+    + start() : void
+  }
+  class AccountCli {
+    ~ register() : void
+    ~ login() : void
+    ~ logout() : void
+    ~ isLoggedIn() : boolean
+    ~ currentUsername() : String
+  }
+  class TaskListCli {
+    ~ create() : void
+    ~ showAll() : void
+    ~ delete() : void
+  }
+  class TaskCli {
+    ~ add() : void
+    ~ showList() : void
+    ~ edit() : void
+    ~ changeStatus() : void
+    ~ delete() : void
+    ~ showOverdue() : void
+  }
+  class Menu {
+    ~ show(header : String) : void
+  }
+  class MenuItem <<record>> {
+    - key : String
+    - title : String
+    - action : Runnable
+  }
+  class Console {
+    ~ print(line : String) : void
+    ~ readText(prompt : String) : String
+    ~ readId(prompt : String) : long
+    ~ {static} parseDate(text : String) : LocalDate
+  }
+}
+
+package service {
+  class AccountService {
+    + AccountService(users : UserRepository,\n       passwordHasher : PasswordHasher, session : Session)
+    + register(rawUsername : String, password : String) : void
+    + login(rawUsername : String, password : String) : void
+    + logout() : void
+    + isLoggedIn() : boolean
+    + getCurrentUsername() : String
+  }
+  class TaskListService {
+    + TaskListService(lists : TaskListRepository,\n       tasks : TaskRepository, currentUser : CurrentUser)
+    + createList(rawName : String) : long
+    + getLists() : List<ListSummary>
+    + deleteList(listId : long) : void
+  }
+  class TaskService {
+    - clock : Clock
+    + TaskService(tasks : TaskRepository, lists : TaskListRepository,\n       currentUser : CurrentUser, clock : Clock)
+    + addTask(listId : long, rawTitle : String,\n       priority : Priority, dueDate : LocalDate) : long
+    + getTasks(listId : long) : List<Task>
+    + getTask(taskId : long) : Task
+    + editTask(taskId : long, rawTitle : String,\n       priority : Priority, dueDate : LocalDate) : void
+    + changeTaskStatus(taskId : long, status : TaskStatus) : void
+    + deleteTask(taskId : long) : void
+    + getOverdueTasks() : List<OverdueTask>
+  }
+  class Session {
+    - user : User [0..1]
+    ~ open(loggedInUser : User) : void
+    ~ close() : void
+    ~ isOpen() : boolean
+    ~ requireUser() : User
+    + requireId() : long
+  }
+  interface CurrentUser <<interface>> {
+    + requireId() : long
+  }
+  interface PasswordHasher <<interface>> {
+    + hash(password : String) : String
+    + matches(password : String, hash : String) : boolean
+  }
+}
+
+package repository {
+  interface UserRepository <<interface>> {
+    + nextId() : long
+    + save(user : User) : void
+    + findByUsername(username : Username) : Optional<User>
+  }
+  interface TaskListRepository <<interface>> {
+    + nextId() : long
+    + save(list : TaskList) : void
+    + findById(id : long) : Optional<TaskList>
+    + findByOwnerId(ownerId : long) : List<TaskList>
+    + deleteById(id : long) : void
+  }
+  interface TaskRepository <<interface>> {
+    + nextId() : long
+    + save(task : Task) : void
+    + findById(id : long) : Optional<Task>
+    + findByListId(listId : long) : List<Task>
+    + deleteById(id : long) : void
+  }
+}
+
+package "repository.memory" as memory {
+  class InMemoryUserRepository {
+    - users : Map<Long, User>
+    - lastId : long
+  }
+  class InMemoryTaskListRepository {
+    - lists : Map<Long, TaskList>
+    - lastId : long
+  }
+  class InMemoryTaskRepository {
+    - tasks : Map<Long, Task>
+    - lastId : long
+  }
+}
+
+package security {
+  class Pbkdf2PasswordHasher
+}
+
+Main ..> MainCli : creates
+Main .right.> DemoData : creates
+DemoData -right-> AdjustableClock
+MainCli ..> TaskListCli
+MainCli ..> TaskCli
+MainCli "1" --> "2" Menu
+MainCli --> AccountCli
+Menu "1" *--> "1..*" MenuItem
+AccountCli --> Console
+TaskListCli --> Console
+TaskCli --> Console
+Menu --> Console
+
+AccountCli --> AccountService
+TaskListCli --> TaskListService
+TaskCli --> TaskService
+
+AccountService --> UserRepository
+AccountService --> PasswordHasher
+AccountService --> Session
+TaskListService --> CurrentUser
+TaskService --> CurrentUser
+Session .up.|> CurrentUser
+TaskListService --> TaskListRepository
+TaskListService --> TaskRepository
+TaskService --> TaskRepository
+TaskService --> TaskListRepository
+
+UserRepository <|.. InMemoryUserRepository
+TaskListRepository <|.. InMemoryTaskListRepository
+TaskRepository <|.. InMemoryTaskRepository
+PasswordHasher <|.. Pbkdf2PasswordHasher
+@enduml
