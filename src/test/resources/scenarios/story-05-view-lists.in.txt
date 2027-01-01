@@ -1,0 +1,31 @@
+# Register and log in
+1
+sara
+secret123
+2
+sara
+secret123
+# No list yet
+2
+# One list with tasks and one empty list
+1
+درس
+1
+خرید
+4
+1
+تمرین
+2
+
+4
+1
+مطالعه
+1
+
+2
+# A completed task is not counted
+7
+1
+1
+2
+0

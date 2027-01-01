@@ -1,0 +1,28 @@
+# Register and log in
+1
+sara
+secret123
+2
+sara
+secret123
+# Create a list and log out
+1
+درس
+10
+# List operations are not offered to a guest
+4
+# Another person cannot see the list
+1
+reza
+secret456
+2
+reza
+secret456
+2
+10
+# The owner sees the list after a new login
+2
+sara
+secret123
+2
+0
