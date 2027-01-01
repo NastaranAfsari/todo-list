@@ -1,0 +1,44 @@
+@startuml
+!include ../style/uml.puml
+
+|User|
+start
+:Choose "edit task"
+and enter the task id;
+|cli|
+:Read the task id;
+|service|
+:Find the task and its list;
+if () then ([missing or owned by another user])
+  |cli|
+  :Show "مورد یافت نشد";
+else ([found])
+  |cli|
+  :Show the current values;
+  |User|
+  :Enter the new title,
+  priority and due date;
+  |cli|
+  :Convert the input to values;
+  if () then ([invalid priority or date format])
+    :Show the input error;
+  else ([valid form])
+    |service|
+    :Check status, title and due date;
+    if () then ([a rule is violated])
+      |cli|
+      :Show the reason of the rejection;
+    else ([all rules are satisfied])
+      |service|
+      :Assign all new values together;
+      :Save the task;
+      |cli|
+      :Show the confirmation;
+    endif
+  endif
+endif
+|cli|
+:Show the user menu;
+|User|
+stop
+@enduml

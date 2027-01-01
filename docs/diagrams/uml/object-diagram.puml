@@ -1,0 +1,76 @@
+@startuml
+!include ../style/uml.puml
+left to right direction
+skinparam nodesep 18
+
+object "<u>demo : User</u>" as demo {
+  id = 1
+  username = "demo"
+}
+
+object "<u>course : TaskList</u>" as course {
+  id = 1
+  name = "درس‌ها"
+}
+object "<u>home : TaskList</u>" as home {
+  id = 2
+  name = "خانه"
+}
+object "<u>travel : TaskList</u>" as travel {
+  id = 3
+  name = "سفر"
+}
+
+object "<u>exercise : Task</u>" as t1 {
+  id = 1
+  title = "تحویل تمرین پنجم"
+  priority = HIGH
+  dueDate = 2026-12-29
+  status = PENDING
+}
+object "<u>reading : Task</u>" as t4 {
+  id = 4
+  title = "مطالعهٔ فصل اول"
+  priority = MEDIUM
+  dueDate = 2026-12-27
+  status = DONE
+}
+object "<u>review : Task</u>" as t5 {
+  id = 5
+  title = "مرور جزوهٔ معماری"
+  priority = MEDIUM
+  dueDate = 2027-01-01
+  status = PENDING
+}
+object "<u>bill : Task</u>" as t2 {
+  id = 2
+  title = "پرداخت قبض برق"
+  priority = MEDIUM
+  dueDate = 2026-12-25
+  status = PENDING
+}
+object "<u>book : Task</u>" as t3 {
+  id = 3
+  title = "تمدید کتاب کتابخانه"
+  priority = LOW
+  dueDate = 2026-12-29
+  status = PENDING
+}
+object "<u>fruit : Task</u>" as t6 {
+  id = 6
+  title = "خرید میوه"
+  priority = LOW
+  dueDate = null
+  status = PENDING
+}
+
+demo -- course : owns
+demo -- home : owns
+demo -- travel : owns
+course -- t1 : contains
+course -- t4 : contains
+course -- t5 : contains
+home -- t2 : contains
+home -- t3 : contains
+home -- t6 : contains
+@enduml
