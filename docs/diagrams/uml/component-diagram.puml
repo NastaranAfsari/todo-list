@@ -1,0 +1,32 @@
+@startuml
+!include ../style/uml.puml
+left to right direction
+skinparam component {
+  BackgroundColor #EEF2F7
+  BorderColor #333333
+}
+skinparam componentStyle uml2
+skinparam nodesep 50
+
+component "Application\n(app)" <<component>> as app
+component "Command Line Interface\n(cli)" <<component>> as cli
+component "Application Services\n(service)" <<component>> as service
+component "In-Memory Storage\n(repository.memory)" <<component>> as memory
+component "Password Security\n(security)" <<component>> as security
+component "Domain Model\n(model, exception)" <<component>> as model
+
+service -(0- memory : UserRepository
+service -(0- memory : TaskListRepository
+service -(0- memory : TaskRepository
+service -(0- security : PasswordHasher
+
+cli ..> service : use
+cli ..> model : use
+service ..> model : use
+memory ..> model : use
+app ..> model : use
+app ..> cli : create
+app ..> service : create
+app ..> memory : create
+app ..> security : create
+@enduml

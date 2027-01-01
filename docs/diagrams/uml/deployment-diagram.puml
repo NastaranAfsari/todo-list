@@ -1,0 +1,29 @@
+@startuml
+!include ../style/uml.puml
+skinparam nodesep 90
+skinparam ranksep 60
+skinparam node {
+  BackgroundColor white
+  BorderColor #333333
+}
+skinparam artifact {
+  BackgroundColor #EEF2F7
+  BorderColor #333333
+}
+
+node "Personal Computer" <<device>> as pc {
+  node "Terminal" <<executionEnvironment>> as terminal
+  node "Java Virtual Machine 17 or later" <<executionEnvironment>> as jvm {
+    artifact "todo-list.jar" <<artifact>> as jar
+  }
+}
+
+actor User as user
+user -right- terminal : keyboard and screen
+terminal -right- jvm : "standard I/O        "
+
+note bottom of jvm
+  Users, lists and tasks are kept in the memory
+  of this process and are lost when it ends.
+end note
+@enduml
