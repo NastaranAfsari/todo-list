@@ -1,0 +1,26 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**مشاهدهٔ کارهای یک فهرست**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, list, "فهرست")
+$object(object2, task, "کارهای فهرست")
+
+user --> object1 : $number(1) انتخاب می‌کند
+object1 --> system : در
+object2 <-- system : $number(2) نشان می‌دهد
+user <-- object2 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+فهرست دست‌کم یک کار دارد.
+----
+**توضیح‌ها:**
+(۲) شناسه، عنوان، اولویت، مهلت
+و وضعیت هر کار دیده می‌شود.
+]
+system -[hidden]-> notes
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**مشاهدهٔ فهرست‌ها**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, list, "فهرست‌های خود")
+$object(object2, spreadsheet, "تعداد کارهای باقی‌مانده")
+$object(object3, list, "هر فهرست")
+
+user --> object1 : $number(1) مرور می‌کند
+object1 --> system : در
+object2 <-- system : $number(2) نشان می‌دهد
+object3 <-- object2 : برای
+user <-- object3 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+----
+**توضیح‌ها:**
+(۲) شناسه و نام فهرست نیز
+دیده می‌شود. تعداد برای
+فهرست خالی صفر است.
+]
+system -[hidden]-> notes
+@enduml

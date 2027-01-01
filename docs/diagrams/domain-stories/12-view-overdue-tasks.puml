@@ -1,0 +1,33 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**مشاهدهٔ کارهای عقب‌افتاده**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, clock, "کارهای عقب‌افتاده")
+$object(object2, clock, "کارهای عقب‌افتاده")
+$object(object3, folder, "همهٔ فهرست‌های کاربر")
+$object(object4, clock, "کارهای عقب‌افتاده")
+$object(object5, tag, "نام فهرست")
+
+user --> object1 : $number(1) جویا می‌شود
+object1 --> system : از
+system --> object2 : $number(2) گرد می‌آورد
+object2 --> object3 : از
+object4 <-- system : $number(3) نشان می‌دهد
+object5 <-- object4 : همراه با
+user <-- object5 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+----
+**توضیح‌ها:**
+(۲) کار عقب‌افتاده انجام نشده
+و مهلت آن گذشته است.
+(۳) ترتیب بر پایهٔ قدیمی‌ترین مهلت
+و سپس شناسه است.
+]
+object3 -[hidden]-> notes
+@enduml

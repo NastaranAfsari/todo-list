@@ -1,0 +1,28 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**بازگرداندن کار به انجام‌نشده**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, action-undo, "وضعیت انجام‌نشده")
+$object(object2, check, "کار")
+$object(object3, task, "کار")
+$object(object4, spreadsheet, "کارهای باقی‌ماندهٔ فهرست")
+
+user --> object1 : $number(1) ثبت می‌کند
+object1 --> object2 : برای
+object2 --> system : در
+system --> object3 : $number(2) می‌افزاید
+object3 --> object4 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+کار انجام شده است.
+----
+**توضیح‌ها:**
+—
+]
+object4 -[hidden]-> notes
+@enduml

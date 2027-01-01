@@ -1,0 +1,26 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**حذف فهرست دارای کار**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, list, "فهرست دارای کار")
+$object(object2, chat, "دلیل رد حذف")
+
+user --> object1 : $number(1) انتخاب می‌کند
+object1 --> system : در
+object2 <-- system : $number(2) اعلام می‌کند
+user <-- object2 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+فهرست دست‌کم یک کار دارد.
+----
+**توضیح‌ها:**
+(۲) یک کار انجام‌شده نیز
+مانع حذف فهرست است.
+]
+system -[hidden]-> notes
+@enduml

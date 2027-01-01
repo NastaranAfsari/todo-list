@@ -1,0 +1,17 @@
+# Register
+1
+sara
+secret123
+# Wrong password
+2
+sara
+wrong-password
+# Unknown username
+2
+reza
+secret123
+# Correct username and password
+2
+sara
+secret123
+0

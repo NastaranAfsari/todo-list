@@ -1,0 +1,27 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**ثبت‌نام با نام کاربری تکراری**</size>
+
+$actor(guest, "مهمان")
+$software(system, "سامانهٔ کارها")
+$object(object1, key, "نام کاربری تکراری")
+$object(object2, lock-locked, "رمز عبور")
+$object(object3, chat, "تکراری بودن نام کاربری")
+
+guest --> object1 : $number(1) وارد می‌کند
+object1 --> object2 : و
+object2 --> system : در
+object3 <-- system : $number(2) اعلام می‌کند
+guest <-- object3 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+همین نام کاربری پیش‌تر
+ثبت شده است.
+----
+**توضیح‌ها:**
+(۲) حسابی ساخته نمی‌شود.
+]
+system -[hidden]-> notes
+@enduml

@@ -1,0 +1,21 @@
+# Maven and compiler output
+target/
+out/
+*.class
+*.jar
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Word temporary files
+~$*

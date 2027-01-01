@@ -1,0 +1,51 @@
+@startuml
+!include ../style/uml.puml
+hide footbox
+title Change the status of a task (user story 10)
+
+actor "Registered user" as user
+participant "main : MainCli" as main
+participant "taskCli : TaskCli" as cli
+participant "service : TaskService" as service
+participant "session : CurrentUser" as session
+participant "tasks : TaskRepository" as tasks
+participant "lists : TaskListRepository" as lists
+participant "task : Task" as task
+
+user -> main ++ : choose "change status"
+main -> cli ++ : changeStatus()
+cli -->> user : ask for task id and new status
+user -> cli : id, status
+cli -> service ++ : changeTaskStatus(id, status)
+service -> session ++ : requireId()
+session -->> service -- : userId
+service -> tasks ++ : findById(id)
+tasks -->> service -- : Optional<Task>
+opt the task exists
+  service -> lists ++ : findById(listId)
+  lists -->> service -- : Optional<TaskList>
+end
+alt the task is missing or its list belongs to another user
+  service -->> cli : NotFoundException
+  cli -->> main : NotFoundException
+  main -->> user : "مورد یافت نشد"
+else the new status is the current status
+  service -> task ++ : changeStatus(status)
+  task -->> service -- : DomainException
+  service -->> cli : DomainException
+  cli -->> main : DomainException
+  main -->> user : reason of the rejection
+else the new status is different
+  service -> task ++ : changeStatus(status)
+  task -->> service --
+  service -> tasks ++ : save(task)
+  tasks -->> service --
+  service -->> cli
+  cli -->> user : confirmation
+  cli -->> main
+end
+deactivate service
+deactivate cli
+main -->> user : user menu
+deactivate main
+@enduml

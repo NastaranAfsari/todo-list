@@ -1,0 +1,30 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**افزودن کار با مقدار نامعتبر**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, pencil, "مشخصات نامعتبر")
+$object(object2, list, "فهرست")
+$object(object3, chat, "دلیل رد مشخصات")
+
+user --> object1 : $number(1) می‌نویسد
+object1 --> object2 : برای
+object2 --> system : در
+object3 <-- system : $number(2) اعلام می‌کند
+user <-- object3 : به
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+دست‌کم یکی از مشخصات
+نامعتبر است.
+----
+**توضیح‌ها:**
+(۱) عنوان ۱ تا ۸۰ نویسه دارد و
+مهلت نباید پیش از امروز باشد.
+(۲) کاری افزوده نمی‌شود.
+]
+system -[hidden]-> notes
+@enduml

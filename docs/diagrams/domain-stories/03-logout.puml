@@ -1,0 +1,25 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**خروج**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, account-logout, "حساب کاربری")
+$object(object2, list, "فهرست‌های شخصی")
+
+user --> object1 : $number(1) ترک می‌کند
+object1 --> system : در
+object2 <-- system : $number(2) می‌بندد
+user <-- object2 : به روی
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+----
+**توضیح‌ها:**
+(۲) کاربر از این پس
+در نقش مهمان است.
+]
+system -[hidden]-> notes
+@enduml

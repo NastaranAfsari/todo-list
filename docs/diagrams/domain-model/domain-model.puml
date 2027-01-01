@@ -1,0 +1,85 @@
+@startuml
+!include ../style/uml.puml
+
+class User <<entity>> {
+  - id : long
+  - username : Username
+  - passwordHash : String
+  + User(id : long, username : Username, passwordHash : String)
+}
+
+class TaskList <<entity>> {
+  - id : long
+  - ownerId : long
+  - name : ListName
+  + TaskList(id : long, ownerId : long, name : ListName)
+  + isOwnedBy(userId : long) : boolean
+}
+
+class Task <<entity>> {
+  - id : long
+  - listId : long
+  - title : TaskTitle
+  - priority : Priority
+  - dueDate : LocalDate [0..1]
+  - status : TaskStatus
+  + Task(id : long, listId : long, title : TaskTitle, priority : Priority,\n         dueDate : LocalDate, today : LocalDate)
+  + edit(newTitle : TaskTitle, newPriority : Priority,\n         newDueDate : LocalDate, today : LocalDate) : void
+  + changeStatus(newStatus : TaskStatus) : void
+  + isPending() : boolean
+  + isOverdue(today : LocalDate) : boolean
+}
+
+class Username <<value object>> {
+  - value : String
+  + Username(value : String)
+}
+
+class ListName <<value object>> {
+  - value : String
+  + ListName(value : String)
+}
+
+class TaskTitle <<value object>> {
+  - value : String
+  + TaskTitle(value : String)
+}
+
+enum Priority <<enumeration>> {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TaskStatus <<enumeration>> {
+  PENDING
+  DONE
+}
+
+User "1" -- "0..*" TaskList : owns
+TaskList "1" -- "0..*" Task : contains
+User "1" *-right-> "1" Username
+TaskList "1" *-right-> "1" ListName
+Task "1" *-right-> "1" TaskTitle
+Task "0..*" --> "1" Priority
+Task "0..*" --> "1" TaskStatus
+
+note left of User
+  username is unique
+  after trimming
+end note
+note left of TaskList
+  name is unique per owner;
+  only an empty list
+  can be deleted
+end note
+note right of TaskTitle
+  1 to 80 characters
+end note
+note right of ListName
+  1 to 40 characters
+end note
+note right of Username
+  not blank
+end note
+@enduml

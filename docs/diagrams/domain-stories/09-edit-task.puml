@@ -1,0 +1,34 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**ویرایش کار**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, task, "کار انجام‌نشده")
+$object(object2, document, "مشخصات فعلی")
+$object(object3, pencil, "مشخصات جدید")
+$object(object4, document, "مشخصات جدید")
+$object(object5, task, "کار انجام‌نشده")
+
+user --> object1 : $number(1) انتخاب می‌کند
+object1 --> system : در
+object2 <-- system : $number(2) نشان می‌دهد
+user <-- object2 : به
+user --> object3 : $number(3) وارد می‌کند
+object3 --> system : در
+system --> object4 : $number(4) ثبت می‌کند
+object4 --> object5 : برای
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+کار انجام نشده است.
+----
+**توضیح‌ها:**
+(۳) عنوان، اولویت و مهلت
+قابل تغییرند و مهلت را
+می‌توان حذف کرد.
+]
+object5 -[hidden]-> notes
+@enduml
