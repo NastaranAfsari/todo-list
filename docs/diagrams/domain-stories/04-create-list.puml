@@ -1,0 +1,25 @@
+@startuml
+!include ../style/domain-story.puml
+
+mainframe <size:17>**ایجاد فهرست**</size>
+
+$actor(user, "کاربر")
+$software(system, "سامانهٔ کارها")
+$object(object1, tag, "نام فهرست")
+$object(object2, list, "فهرست خالی")
+
+user --> object1 : $number(1) تعیین می‌کند
+object1 --> system : در
+object2 <-- system : $number(2) ایجاد می‌کند
+user <-- object2 : برای
+
+rectangle notes <<canvas>> [
+**فرض‌ها:**
+کاربر وارد حساب شده است.
+----
+**توضیح‌ها:**
+(۱) نام بین ۱ تا ۴۰ نویسه است
+و برای این کاربر تکراری نیست.
+]
+system -[hidden]-> notes
+@enduml
