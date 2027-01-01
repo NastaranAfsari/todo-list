@@ -2,7 +2,9 @@ package com.todolist.app;
 
 import com.todolist.model.Priority;
 import com.todolist.model.TaskStatus;
-import com.todolist.service.TodoService;
+import com.todolist.service.AccountService;
+import com.todolist.service.TaskListService;
+import com.todolist.service.TaskService;
 
 import java.time.Duration;
 import java.time.LocalDate;
@@ -17,11 +19,15 @@ class DemoData {
     static final String USERNAME = "demo";
     static final String PASSWORD = "demo1234";
 
-    private final TodoService service;
+    private final AccountService accounts;
+    private final TaskListService lists;
+    private final TaskService tasks;
     private final AdjustableClock clock;
 
-    DemoData(TodoService service, AdjustableClock clock) {
-        this.service = service;
+    DemoData(AccountService accounts, TaskListService lists, TaskService tasks, AdjustableClock clock) {
+        this.accounts = accounts;
+        this.lists = lists;
+        this.tasks = tasks;
         this.clock = clock;
     }
 
@@ -29,21 +35,21 @@ class DemoData {
         LocalDate today = LocalDate.now(clock);
         clock.setOffset(Duration.ofDays(-10));
 
-        service.register(USERNAME, PASSWORD);
-        service.login(USERNAME, PASSWORD);
-        long course = service.createList("درس‌ها");
-        long home = service.createList("خانه");
-        service.createList("سفر");
+        accounts.register(USERNAME, PASSWORD);
+        accounts.login(USERNAME, PASSWORD);
+        long course = lists.createList("درس‌ها");
+        long home = lists.createList("خانه");
+        lists.createList("سفر");
 
-        service.addTask(course, "تحویل تمرین پنجم", Priority.HIGH, today.minusDays(3));
-        service.addTask(home, "پرداخت قبض برق", Priority.MEDIUM, today.minusDays(7));
-        service.addTask(home, "تمدید کتاب کتابخانه", Priority.LOW, today.minusDays(3));
-        long done = service.addTask(course, "مطالعهٔ فصل اول", Priority.MEDIUM, today.minusDays(5));
-        service.changeTaskStatus(done, TaskStatus.DONE);
-        service.addTask(course, "مرور جزوهٔ معماری", Priority.MEDIUM, today);
-        service.addTask(home, "خرید میوه", Priority.LOW, null);
+        tasks.addTask(course, "تحویل تمرین پنجم", Priority.HIGH, today.minusDays(3));
+        tasks.addTask(home, "پرداخت قبض برق", Priority.MEDIUM, today.minusDays(7));
+        tasks.addTask(home, "تمدید کتاب کتابخانه", Priority.LOW, today.minusDays(3));
+        long done = tasks.addTask(course, "مطالعهٔ فصل اول", Priority.MEDIUM, today.minusDays(5));
+        tasks.changeTaskStatus(done, TaskStatus.DONE);
+        tasks.addTask(course, "مرور جزوهٔ معماری", Priority.MEDIUM, today);
+        tasks.addTask(home, "خرید میوه", Priority.LOW, null);
 
-        service.logout();
+        accounts.logout();
         clock.setOffset(Duration.ZERO);
     }
 }
